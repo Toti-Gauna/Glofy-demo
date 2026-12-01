@@ -731,3 +731,9 @@ html{scrollbar-width:thin;scrollbar-color:var(--lime) var(--night)}
 .ft-top:hover{transform:translateY(-4px)}
 @media (max-width:1000px){.ft-grid{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}}
 @media (max-width:560px){.ft-grid{grid-template-columns:1fr}.ft-cta .btn{width:100%;justify-content:space-between}.ft-btns{width:100%}.ft-bottom{align-items:flex-start}}
+
+/* ===== loader v3: map motion ===== */
+#lmap{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lmark .wm .ldot{transform:scale(0)}
+.lmark{z-index:2}
+.kp{margin-left:-.07em}
