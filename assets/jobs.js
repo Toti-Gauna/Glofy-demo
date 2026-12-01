@@ -137,6 +137,6 @@ if(G&&ST&&!reduce){
   $$('h2').forEach(function(h){G.from(h,{yPercent:30,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 88%'}})});
   G.from('.jh',{y:50,opacity:0,duration:1,ease:'expo.out',stagger:.08,scrollTrigger:{trigger:'.jhow-grid',start:'top 85%'}});
   G.from('.jperks div',{y:40,opacity:0,duration:1,ease:'expo.out',stagger:.08,scrollTrigger:{trigger:'.jperks',start:'top 88%'}});
-  G.from('#fword',{yPercent:50,ease:'none',scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
+  G.from('.ft-word',{yPercent:40,opacity:.2,ease:'none',scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
 }
 })();

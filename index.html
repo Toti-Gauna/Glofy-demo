@@ -344,15 +344,45 @@
 </section>
 </main>
 
-<footer>
-  <div class="fgrid">
-    <div><h4 class="mono">About</h4><p>IT recruitment specialists connecting Latin American talent with companies in the USA and LATAM.</p></div>
-    <div><h4 class="mono">Offices</h4><ul><li><b>Miami</b>, USA</li><li><b>San Juan</b>, PR</li><li><b>Rosario</b>, AR</li></ul></div>
-    <div><h4 class="mono">Explore</h4><ul><li><a href="#services" data-go="services">Services</a></li><li><a href="#ai" data-go="ai">AI</a></li><li><a href="jobs.html">Jobs</a></li></ul></div>
-    <div><h4 class="mono">Concept by</h4><ul><li><b>Ignacio Gauna</b></li><li>Senior AI Fullstack Engineer</li><li><a href="https://www.linkedin.com/in/ignacio-emanuel-gauna" target="_blank" rel="noopener">LinkedIn ↗</a></li></ul></div>
+<footer class="ft">
+  <div class="ft-cta">
+    <h2>Let's build your <em class="s">team.</em></h2>
+    <div class="ft-btns">
+      <a class="btn b-lime mag" href="#contact" data-go="contact" data-cursor="Talk">Hire talent<span class="ar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      <a class="btn b-ghost" href="jobs.html">Browse open roles<span class="ar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    </div>
   </div>
-  <div class="fword" id="fword" aria-hidden="true">glofy.</div>
-  <p class="disc mono">Unofficial redesign concept by Ignacio Gauna. Glofy is a real company; this page is not its website, does not speak for it and is not endorsed by it. It references the brand palette and section structure only, with none of its logos, photos, client marks or testimonials. Figures marked * summarise the company's public claims. Demo candidates are fictional.</p>
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <a class="ft-logo" href="index.html">glofy<span>.</span></a>
+      <p>Nearshore IT talent from Latin America, working your hours.</p>
+    </div>
+    <nav class="ft-col" aria-label="Footer">
+      <h4 class="mono">Explore</h4>
+      <a href="#services" data-go="services">Services</a>
+      <a href="#bridge" data-go="bridge">Time zones</a>
+      <a href="#ai" data-go="ai">AI matching</a>
+      <a href="jobs.html">Open roles</a>
+      <a href="#contact" data-go="contact">Contact</a>
+    </nav>
+    <div class="ft-col">
+      <h4 class="mono">Offices · local time</h4>
+      <div class="ft-off"><b>Miami</b><span>USA</span><time data-tz="America/New_York">--:--</time></div>
+      <div class="ft-off"><b>San Juan</b><span>Puerto Rico</span><time data-tz="America/Puerto_Rico">--:--</time></div>
+      <div class="ft-off"><b>Rosario</b><span>Argentina</span><time data-tz="America/Argentina/Buenos_Aires">--:--</time></div>
+    </div>
+    <div class="ft-col">
+      <h4 class="mono">Concept by</h4>
+      <p class="ft-me"><b>Ignacio Gauna</b><span>Senior AI Fullstack Engineer</span></p>
+      <a href="https://www.linkedin.com/in/ignacio-emanuel-gauna" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/Toti-Gauna/Glofy-demo" target="_blank" rel="noopener">Source on GitHub ↗</a>
+    </div>
+  </div>
+  <svg class="ft-word" viewBox="0 0 1000 388" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><text x="0" y="292" textLength="1000" lengthAdjust="spacing">glofy.</text></svg>
+  <div class="ft-bottom">
+    <p class="mono">Unofficial concept by Ignacio Gauna. Not Glofy's website and not affiliated with or endorsed by Glofy. Figures marked * are the company's public claims. Demo candidates are fictional.</p>
+    <button type="button" class="ft-top" data-go="top" aria-label="Back to top"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button>
+  </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>

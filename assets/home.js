@@ -114,7 +114,7 @@ if(G&&ST&&!reduce){
   $$('.chap').forEach(function(c){if(c.closest('.rail'))return;G.from(c,{clipPath:'inset(0 100% 0 0)',duration:1.2,ease:'expo.out',scrollTrigger:{trigger:c,start:'top 92%'}})});
   G.from('.join-h',{yPercent:20,opacity:0,duration:1.3,ease:'expo.out',scrollTrigger:{trigger:'.join-h',start:'top 85%'}});
   G.from('.perks span',{y:40,opacity:0,duration:.9,ease:'expo.out',stagger:.06,scrollTrigger:{trigger:'.perks',start:'top 90%'}});
-  G.from('#fword',{yPercent:50,ease:'none',scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
+  G.from('.ft-word',{yPercent:40,opacity:.2,ease:'none',scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
   G.to('#globe',{yPercent:-30,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
   G.to('.hero h1',{yPercent:-12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
   $$('.st b').forEach(function(b){var o={v:0},n=+b.getAttribute('data-n'),s=b.getAttribute('data-s');b.textContent='0'+s;G.to(o,{v:n,duration:1.8,ease:'expo.out',scrollTrigger:{trigger:b,start:'top 88%'},onUpdate:function(){b.textContent=Math.round(o.v)+s}})});

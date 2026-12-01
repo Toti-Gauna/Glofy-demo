@@ -162,7 +162,7 @@ addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
   function onS(){
     var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
     hp.style.transform='scaleX('+(h>0?clamp(y/h,0,1):0)+')';
-    if(!(menu&&menu.classList.contains('open'))){if(y>lastY+2&&y>400)hdr.classList.add('hide');if(y<lastY-2||y<200)hdr.classList.remove('hide')}
+    
     lastY=y;check();
   }
   addEventListener('scroll',onS,{passive:true});addEventListener('resize',function(){cur=undefined;check()});onS();
@@ -175,7 +175,8 @@ addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
     $('#stL').textContent=on+(on===1?' city':' cities')+' online';
     $('#status').classList.toggle('off',on===0);
   }
-  status();setInterval(status,20000);
+  function ftClock(){var d=new Date();$$('time[data-tz]').forEach(function(t){t.textContent=d.toLocaleTimeString('en-GB',{timeZone:t.getAttribute('data-tz'),hour:'2-digit',minute:'2-digit'})})}
+  status();ftClock();setInterval(function(){status();ftClock()},20000);
 })();
 
 addEventListener('load',function(){if(ST)ST.refresh()});
