@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Positions · Glofy Concept</title>
+<meta name="description" content="Unofficial redesign concept for Glofy by Ignacio Gauna. Not affiliated with Glofy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="locked">
+<div class="pt" id="pt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="cursor" id="cursor"><span id="cursorT">View</span></div>
+<div class="concept"><i></i>Unofficial concept by Ignacio Gauna<span class="cx">&nbsp;· Not affiliated with Glofy</span></div>
+
+<header class="hdr" id="hdr">
+  <a class="brand" href="index.html" aria-label="glofy concept home"><span>glofy<span class="bd">.</span></span><sup>concept</sup></a>
+  <nav class="nav" id="nav" aria-label="Sections">
+    <span class="ind" id="ind"></span>
+    <a href="index.html">Home</a>
+    <a href="index.html#services">Services</a>
+    <a href="#board" data-go="board" data-sec="board" class="here">Jobs</a>
+    <a href="#how" data-go="how" data-sec="how">How it works</a>
+    <a href="#pool" data-go="pool" data-sec="pool">Talent pool</a>
+  </nav>
+  <div class="hdr-r">
+    <div class="status" id="status"><i></i><span class="lbl" id="stL">3 cities online</span><span id="stT">MIA --:--</span></div>
+    <a class="btn b-lime talk" href="index.html#contact">Hire talent<span class="ar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i></button>
+  </div>
+  <div class="hdr-prog"><i id="hprog"></i></div>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-label="Menu">
+  <button class="menu-close" id="menuClose">Close<b>×</b></button>
+  <nav>
+    <a href="index.html"><em>01</em><span>Home</span></a>
+    <a href="#board" data-go="board"><em>02</em><span>Open roles</span></a>
+    <a href="#how" data-go="how"><em>03</em><span>How it works</span></a>
+    <a href="#pool" data-go="pool"><em>04</em><span>Talent pool</span></a>
+    <a href="index.html#contact"><em>05</em><span>Hire talent</span></a>
+  </nav>
+  <div class="menu-foot mono"><span>Miami · San Juan · Rosario</span><span>Concept by Ignacio Gauna</span></div>
+</div>
+
+<main id="top">
+<section class="jhero">
+  <div class="chap mono"><span>(01) Open positions</span><span class="hide-s">Remote · international projects</span><span class="show-s">Unofficial concept · not Glofy</span></div>
+  <div class="jhero-grid">
+    <div>
+      <h1 class="jh1" aria-label="Join our team."><span class="ln"><span>Join</span></span><span class="ln"><span>our <em class="s">team.</em></span></span></h1>
+      <p class="jsub">We connect experienced LATAM talent with companies across the United States and Europe, and match you to a job that fits your experience.</p>
+      <div class="jpills"><span><b>✓</b>Remote opportunities</span><span><b>✓</b>International projects</span><span><b>✓</b>USD compensation</span></div>
+    </div>
+    <div class="routes" aria-label="Where Glofers work">
+      <header class="mono"><span>From Argentina to</span><span>Remote</span></header>
+      <div class="route"><span class="cc from">AR</span><span class="ln" style="--d:0"></span><span class="cc">US</span><small>United States</small></div>
+      <div class="route"><span class="cc from">AR</span><span class="ln" style="--d:1"></span><span class="cc">ES</span><small>Spain</small></div>
+      <div class="route"><span class="cc from">AR</span><span class="ln" style="--d:2"></span><span class="cc">CA</span><small>Canada</small></div>
+      <div class="route"><span class="cc from">AR</span><span class="ln" style="--d:3"></span><span class="cc">DE</span><small>Germany</small></div>
+    </div>
+  </div>
+  <div class="jstats">
+    <div><b id="jCount">17</b><span>open roles*</span></div>
+    <div><b>100%</b><span>remote</span></div>
+    <div><b>USD</b><span>compensation</span></div>
+  </div>
+</section>
+
+<section class="pad board" id="board">
+  <div class="chap mono"><span>(02) Priority searches</span><span>Roles actively being filled</span></div>
+  <h2 style="margin-bottom:clamp(30px,4vw,50px)">Find your <em class="s">next role.</em></h2>
+  <div class="fbar" id="fbar">
+    <label class="fsearch" for="q"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search a role, e.g. AI, QA, .NET" autocomplete="off"></label>
+    <div class="fgroup" id="fArea" role="group" aria-label="Area"></div>
+    <div class="fgroup" id="fLevel" role="group" aria-label="Seniority"></div>
+    <button class="fitbtn" id="fitBtn" type="button" aria-expanded="false" aria-controls="fitPanel">✦ Find my fit</button>
+  </div>
+  <div class="fitpanel" id="fitPanel" hidden>
+    <div><label class="mono" for="fitQ">Paste your skills or a line from your CV</label><textarea id="fitQ" placeholder="e.g. Python, LLMs, RAG, React, Node, AWS"></textarea></div>
+    <button class="btn b-lime" type="button" id="fitGo">Rank roles<span class="ar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
+    <small class="mono">Concept feature: compares your words with keywords inferred from each role title. Nothing is stored or sent.</small>
+  </div>
+  <div class="bmeta mono"><span id="bCount">Showing 17 of 17 roles</span><span id="bSort">Sorted by listing order</span></div>
+  <div class="jobs" id="jobs" aria-live="polite"></div>
+  <p class="snap mono">* Snapshot of the roles listed on Glofy's careers page on 1 Dec 2026. Titles and tags are as listed; the area grouping and the fit keywords are this concept's own. Openings change, so apply on the real site.</p>
+</section>
+
+<section class="pad jhow" id="how">
+  <div class="chap mono"><span>(03) How it works</span><span>Four steps</span></div>
+  <h2>How to become a <em class="s" style="color:var(--lime)">Glofer.</em></h2>
+  <div class="jhow-grid">
+    <div class="jh"><em>01</em><div><b>Create your profile</b><span>Fast and easy. Tell us about you and your background.</span></div></div>
+    <div class="jh"><em>02</em><div><b>Tell us what you like</b><span>Check the openings and pick the ones that interest you most.</span></div></div>
+    <div class="jh"><em>03</em><div><b>Get the best opportunities</b><span>Matchers contact you when your profile fits a role, and the process starts.</span></div></div>
+    <div class="jh"><em>04</em><div><b>Find the job of your dreams</b><span>Work wherever and however you want. The bureaucracy is handled.</span></div></div>
+  </div>
+</section>
+
+<section class="pad" id="perks">
+  <div class="chap mono"><span>(04) Benefits</span><span>Becoming a Glofer</span></div>
+  <div class="jperks">
+    <div><b>Zero bureaucracy</b><span>Professional support, HR management and legal matters are taken care of.</span></div>
+    <div><b>Salary in dollars</b><span>Access to many opportunities with above-average salaries.</span></div>
+    <div><b>100% remote</b><span>Work from anywhere for US-based companies.</span></div>
+  </div>
+</section>
+
+<section class="pad" id="pool">
+  <div class="chap mono"><span>(05) Talent pool</span><span>Not the right role?</span></div>
+  <div class="pool">
+    <div>
+      <h2>Not the right role <em class="s">right now?</em></h2>
+      <p>Share your profile anyway. It stays in the talent pool and you get contacted when a role fits your experience.</p>
+    </div>
+    <a class="btn b-ink mag" href="https://glofy.co/en" target="_blank" rel="noopener" data-cursor="Open">Join the talent pool<span class="ar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+  </div>
+</section>
+</main>
+
+<div class="drawer-bg" id="dbg"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="dT" role="dialog">
+  <button class="dx" id="dX" type="button" aria-label="Close">×</button>
+  <span class="mono" id="dA"></span>
+  <h3 id="dT"></h3>
+  <div class="tags" id="dG"></div>
+  <dl>
+    <dt class="mono">Modality</dt><dd id="dM"></dd>
+    <dt class="mono">Seniority</dt><dd id="dS"></dd>
+    <dt class="mono">Schedule</dt><dd id="dH"></dd>
+    <dt class="mono">Your fit</dt><dd id="dF">Use “Find my fit” to compare</dd>
+  </dl>
+  <p class="dnote">The full description, requirements and application live on Glofy's careers page. This concept only shows what the listing card shows.</p>
+  <a class="btn b-lime" id="dGo" href="https://glofy.co/en" target="_blank" rel="noopener">Apply on glofy.co<span class="ar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+</aside>
+
+<footer>
+  <div class="fgrid">
+    <div><h4 class="mono">About</h4><p>IT recruitment specialists connecting Latin American talent with companies in the USA and LATAM.</p></div>
+    <div><h4 class="mono">Offices</h4><ul><li><b>Miami</b>, USA</li><li><b>San Juan</b>, PR</li><li><b>Rosario</b>, AR</li></ul></div>
+    <div><h4 class="mono">Explore</h4><ul><li><a href="index.html#services">Services</a></li><li><a href="index.html#ai">AI</a></li><li><a href="jobs.html">Jobs</a></li></ul></div>
+    <div><h4 class="mono">Concept by</h4><ul><li><b>Ignacio Gauna</b></li><li>Senior AI Fullstack Engineer</li><li><a href="https://www.linkedin.com/in/ignacio-emanuel-gauna" target="_blank" rel="noopener">LinkedIn ↗</a></li></ul></div>
+  </div>
+  <div class="fword" id="fword" aria-hidden="true">glofy.</div>
+  <p class="disc mono">Unofficial redesign concept by Ignacio Gauna. Glofy is a real company; this page is not its website, does not speak for it and is not endorsed by it. It references the brand palette and section structure only, with none of its logos, photos, client marks or testimonials. Figures marked * summarise the company's public claims. Demo candidates are fictional.</p>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/jobs.js"></script>
+</body>
+</html>
