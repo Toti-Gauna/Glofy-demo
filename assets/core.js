@@ -37,6 +37,7 @@ S.go=go;
 var pt=$('#pt');
 function leave(href){
   if(!G||reduce||!pt){location.href=href;return}
+  try{sessionStorage.setItem('glofyNav','1')}catch(e){}
   pt.style.visibility='visible';
   G.fromTo('#pt i',{yPercent:100},{yPercent:0,duration:.6,ease:'power4.inOut',stagger:{each:.05,from:'center'},onComplete:function(){location.href=href}});
 }
@@ -76,12 +77,12 @@ function enter(){
 
 (function(){
   var L=$('#loader');
-  var navE=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
-  var reload=navE?navE.type==='reload'||navE.type==='back_forward':(performance.navigation&&performance.navigation.type!==0);
-  var seen=false;try{seen=sessionStorage.getItem('glofyLoader')==='1'}catch(e){}
+  /* the loader plays on every direct visit and every reload; only an in-site page change skips it */
+  var fromNav=false;try{fromNav=sessionStorage.getItem('glofyNav')==='1';sessionStorage.removeItem('glofyNav')}catch(e){}
   if(!L){enter();return}
-  if(reduce||!G||seen||reload){L.remove();enter();return}
-  try{sessionStorage.setItem('glofyLoader','1')}catch(e){}
+  if(reduce||!G||fromNav){L.remove();enter();return}
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  scrollTo(0,0);
   if(pt)pt.style.visibility='hidden';
   /* failsafe: whatever happens, show the site */
   var guard=setTimeout(function(){if(!S.started){if(L.parentNode)L.remove();enter()}},9000);
