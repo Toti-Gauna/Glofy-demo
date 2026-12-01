@@ -76,28 +76,31 @@ function enter(){
 
 (function(){
   var L=$('#loader');
+  var navE=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+  var reload=navE?navE.type==='reload'||navE.type==='back_forward':(performance.navigation&&performance.navigation.type!==0);
   var seen=false;try{seen=sessionStorage.getItem('glofyLoader')==='1'}catch(e){}
   if(!L){enter();return}
-  if(reduce||!G||seen){L.remove();enter();return}
+  if(reduce||!G||seen||reload){L.remove();enter();return}
   try{sessionStorage.setItem('glofyLoader','1')}catch(e){}
   if(pt)pt.style.visibility='hidden';
-  var w=$('#lword'),cnt=$('#lcount'),bar=$('#lbar'),cat=$('#lcat');
-  var words=[['Miami','City'],['San Juan','City'],['Rosario','City'],['React','Stack'],['Python','Stack'],['Java','Stack'],['AI','Craft'],['QA','Craft'],['Design','Craft']];
+  /* failsafe: whatever happens, show the site */
+  var guard=setTimeout(function(){if(!S.started){if(L.parentNode)L.remove();enter()}},9000);
+  var w=$('#lword'),bar=$('#lbar');
+  var words=['Miami','San Juan','Rosario','React','Python','Java','AI','QA','Design'];
   var gaps=[0,300,240,170,130,110,110,130,170];
   var total=gaps.reduce(function(a,b){return a+b},0)+2200,t0=performance.now();
-  (function tick(t){var p=Math.min(1,Math.max(0,(t-t0)/total)),e=1-Math.pow(1-p,2);cnt.textContent=String(Math.round(e*100)).padStart(3,'0');bar.style.transform='scaleX('+e+')';if(p<1)requestAnimationFrame(tick)})(t0);
+  (function tick(t){var p=Math.min(1,Math.max(0,(t-t0)/total));bar.style.transform='scaleX('+(1-Math.pow(1-p,2))+')';if(p<1)requestAnimationFrame(tick)})(t0);
   G.set('#ltag',{clipPath:'inset(0 100% 0 0)'});
   var i=0;
   (function show(){
-    w.textContent=words[i][0];cat.textContent='('+String(i+1).padStart(2,'0')+') '+words[i][1];
-    w.classList.remove('in');void w.offsetWidth;w.classList.add('in');
+    w.textContent=words[i];w.classList.remove('in');void w.offsetWidth;w.classList.add('in');
     i++;
-    if(i<words.length)setTimeout(show,gaps[i]);else setTimeout(mark,260);
+    if(i<words.length)setTimeout(show,gaps[i]);else setTimeout(mark,280);
   })();
   function mark(){
     G.timeline({onComplete:exit})
-      .to('#lwbox,#lcat',{yPercent:-100,opacity:0,duration:.35,ease:'power3.in'})
-      .fromTo('#lmark .wm span',{yPercent:70,rotate:10,opacity:0,filter:'blur(8px)'},{yPercent:0,rotate:0,opacity:1,filter:'blur(0px)',duration:1,ease:'expo.out',stagger:.06},'-=.05')
+      .to('#lwbox',{yPercent:-60,opacity:0,duration:.35,ease:'power3.in'})
+      .fromTo('#lmark .wm span',{yPercent:70,rotate:10,opacity:0,filter:'blur(8px)'},{yPercent:0,rotate:0,opacity:1,filter:'blur(0px)',duration:1,ease:'expo.out',stagger:.06},'+=.05')
       .to('#lmark .ldot',{y:0,scale:1,duration:.8,ease:'bounce.out'},'-=.5')
       .to('#lring',{opacity:1,duration:.4},'-=.9')
       .to('#ldraw',{strokeDashoffset:0,duration:1.3,ease:'power2.inOut'},'-=.9')
@@ -105,11 +108,12 @@ function enter(){
       .to({},{duration:.75});
   }
   function exit(){
+    clearTimeout(guard);
     var d=$('#lmark .ldot'),r=d.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
     var far=Math.max(Math.hypot(cx,cy),Math.hypot(innerWidth-cx,cy),Math.hypot(cx,innerHeight-cy),Math.hypot(innerWidth-cx,innerHeight-cy));
     G.timeline({onComplete:function(){L.remove()}})
-      .to('#lmark .wm span,#ltag,#lring,.ltop,.lmeta,.lbar',{opacity:0,duration:.35,ease:'power2.in'})
-      .to(d,{scale:(far*2.1)/r.width,duration:.9,ease:'power3.inOut'},'-=.15')
+      .to('#lmark .wm span,#ltag,#lring,.lbar',{opacity:0,duration:.35,ease:'power2.in'})
+      .to(d,{scale:(far*2.1)/Math.max(1,r.width),duration:.9,ease:'power3.inOut'},'-=.15')
       .set('.lcols.dark',{opacity:0}).set('.lcontent',{opacity:0})
       .add(startPage)
       .to('.lcols.lime i',{yPercent:-100,duration:1,ease:'power4.inOut',stagger:{each:.07,from:'center'}},'+=.05');

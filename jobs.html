@@ -34,7 +34,7 @@
 </header>
 
 <div class="menu" id="menu" role="dialog" aria-label="Menu">
-  <button class="menu-close" id="menuClose">Close<b>×</b></button>
+  <button class="menu-close" id="menuClose" aria-label="Close menu">Close<b class="ico-c"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></b></button>
   <nav>
     <a href="index.html"><em>01</em><span>Home</span></a>
     <a href="#board" data-go="board"><em>02</em><span>Open roles</span></a>
@@ -52,7 +52,7 @@
     <div>
       <h1 class="jh1" aria-label="Join our team."><span class="ln"><span>Join</span></span><span class="ln"><span>our <em class="s">team.</em></span></span></h1>
       <p class="jsub">We connect experienced LATAM talent with companies across the United States and Europe, and match you to a job that fits your experience.</p>
-      <div class="jpills"><span><b>✓</b>Remote opportunities</span><span><b>✓</b>International projects</span><span><b>✓</b>USD compensation</span></div>
+      <div class="jpills"><span><b class="ico-c"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5"/></svg></b>Remote opportunities</span><span><b class="ico-c"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5"/></svg></b>International projects</span><span><b class="ico-c"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5"/></svg></b>USD compensation</span></div>
     </div>
     <div class="routes" aria-label="Where Glofers work">
       <header class="mono"><span>From Argentina to</span><span>Remote</span></header>
@@ -121,19 +121,27 @@
 </main>
 
 <div class="drawer-bg" id="dbg"></div>
-<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="dT" role="dialog">
-  <button class="dx" id="dX" type="button" aria-label="Close">×</button>
-  <span class="mono" id="dA"></span>
-  <h3 id="dT"></h3>
-  <div class="tags" id="dG"></div>
-  <dl>
-    <dt class="mono">Modality</dt><dd id="dM"></dd>
-    <dt class="mono">Seniority</dt><dd id="dS"></dd>
-    <dt class="mono">Schedule</dt><dd id="dH"></dd>
-    <dt class="mono">Your fit</dt><dd id="dF">Use “Find my fit” to compare</dd>
-  </dl>
-  <p class="dnote">The full description, requirements and application live on Glofy's careers page. This concept only shows what the listing card shows.</p>
-  <a class="btn b-lime" id="dGo" href="https://glofy.co/en" target="_blank" rel="noopener">Apply on glofy.co<span class="ar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="dT" role="dialog" aria-modal="true">
+  <span class="d-handle" aria-hidden="true"></span>
+  <div class="d-head">
+    <span class="d-meta mono" id="dA"></span>
+    <button class="dx" id="dX" type="button" aria-label="Close role"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="d-body">
+    <h3 id="dT"></h3>
+    <div class="tags" id="dG"></div>
+    <div class="d-facts">
+      <div><span class="mono">Modality</span><b id="dM"></b></div>
+      <div><span class="mono">Seniority</span><b id="dS"></b></div>
+      <div><span class="mono">Schedule</span><b id="dH"></b></div>
+      <div class="d-fit"><span class="mono">Your fit</span><b id="dF"></b><i class="d-meter"><i id="dFm"></i></i></div>
+    </div>
+    <p class="dnote"><span class="ico-c">i</span>The full description, requirements and application live on Glofy's careers page. This concept only shows what the listing card shows.</p>
+  </div>
+  <div class="d-foot">
+    <a class="btn b-lime" id="dGo" href="https://glofy.co/en" target="_blank" rel="noopener">Apply on glofy.co<span class="ar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <button type="button" class="d-sec" id="dBack">Back to roles</button>
+  </div>
 </aside>
 
 <footer>
